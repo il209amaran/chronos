@@ -56,3 +56,9 @@ spring:
 logging:
   level:
     org.hibernate.SQL: DEBUG
+
+app:
+  jwt:
+    secret: replace_this_with_a_long_random_secret_min_32_chars_!!!!!!
+    expiration-ms: 3600000
+
