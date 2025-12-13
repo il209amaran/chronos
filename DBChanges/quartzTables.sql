@@ -131,3 +131,7 @@ CREATE TABLE QRTZ_LOCKS (
   LOCK_NAME VARCHAR(40) NOT NULL,
   PRIMARY KEY (SCHED_NAME, LOCK_NAME)
 );
+
+INSERT INTO users (username, password, role, active)
+VALUES ('admin', '$2a$12$4iylW01QiOFHEJXyq8L6jeZZy/bwTIBe9nNqkOKoKTV4b0ZYd/zFG', 'ADMIN', true);
+--password - admin123

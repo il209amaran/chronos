@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chronos Dashboard</title>
+</head>
+<body>
+
+<h2>Welcome, [[${username}]]!</h2>
+<p>Role: [[${role}]]</p>
+
+<form method="post" action="/ui/logout">
+    <button type="submit">Logout</button>
+</form>
+
+<hr/>
+
+<h3 th:text="${role == 'ADMIN' ? 'All Jobs' : 'My Jobs'}"></h3>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Job Name</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Scheduled At</th>
+        <th>Created By</th>
+    </tr>
+
+    <tr th:each="job : ${jobs}">
+        <td th:text="${job.id}"></td>
+        <td th:text="${job.jobName}"></td>
+        <td th:text="${job.jobDescription}"></td>
+        <td th:text="${job.status}"></td>
+        <td th:text="${job.scheduledAt}"></td>
+        <td th:text="${job.createdBy}"></td>
+    </tr>
+</table>
+
+</body>
+</html>
